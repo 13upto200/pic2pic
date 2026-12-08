@@ -1,0 +1,54 @@
+{
+  "commands": {
+    "compile": "python.exe -m py_compile pic2pic.py",
+    "pytest": "python.exe -m pytest -q -ra -p no:cacheprovider"
+  },
+  "environment": {
+    "avif_registered": true,
+    "machine": "AMD64",
+    "pillow": "12.2.0",
+    "pytest": "9.2.0",
+    "python": "3.12.10",
+    "release": "11",
+    "system": "Windows",
+    "tkinterdnd2": null
+  },
+  "generated_at": "2026-12-08T04:37:08.748785+00:00",
+  "optional_gates": {
+    "avif": "tested",
+    "tkinterdnd2": "not-installed-optional"
+  },
+  "provenance": "Synthetic tests authored in the canonical clone; no foreign test or fixture slice adopted.",
+  "results": {
+    "collected": 54,
+    "compile_exit": 0,
+    "counts": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 54,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0
+    },
+    "pytest_exit": 0,
+    "pytest_summary": "======================== 54 passed, 1 warning in 6.32s ========================"
+  },
+  "schema": "pic2pic-functional-qa-v1",
+  "separate_gates": {
+    "desktop_keyboard_screenreader": "not-run",
+    "gui_visual_acceptance": "not-run",
+    "packaged_exe_process": "not-run"
+  },
+  "sha256": {
+    "pic2pic.py": "690d9effda8dc196364cc94b1957e1471baeea6f7ebd78e2543d63a8ed1a40af",
+    "requirements-test.txt": "053206727627a8ff74b02f4c667b984b0a03ed5b0edae6322f2061286ad155fe",
+    "requirements.txt": "4dff431472a21514d8f1151f210a6d8a73ebea5b78c844f6654975852e634555",
+    "scripts/run_functional_qa.py": "ca532f4b34db30fd624546d582484249899edd84276f56718126146d5848b727",
+    "tests/test_assets_and_icons.py": "6909b2f8363062c17f1cc70cb70ef1524f4f7e9d4aeb5c527a0a7d8134d316e4",
+    "tests/test_cli_and_p022.py": "e6e50be641f288b48c7e6453088f077916f9faf96f281e805e94b2d83b3d8e98",
+    "tests/test_dependency_contract.py": "9e7acf212f1a2f3a85044ece988509a65b41354ffd6282889bf554863531190e",
+    "tests/test_functional_qa.py": "3850ef6ed290b4c2804869b8b17ba70b71bf4ffe2c8559bdb0a062a21d717004",
+    "tests/test_icon_assets.py": "91bd2ffb75165bbafc62cdc646c57676d7365bf29c08e0249f1a9f9cb09bbddc",
+    "tests/test_metadata.py": "abb84cf1b1a728c58419dfdd71361646df24c1694a97865dab92a5e95d31401c"
+  }
+}

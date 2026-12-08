@@ -1,0 +1,82 @@
+# pic2pic (13upto200/pic2pic)
+
+> Local-first batch image converter desktop application and CLI with multi-format export and collision avoidance.
+
+## Repository
+- Primary Repository: https://github.com/13upto200/pic2pic
+- Organization: https://github.com/13upto200
+- Active Version: 0.2.4
+- License: MIT License (`LICENSE`, attribution in `NOTICE`)
+- Scope: Local-first desktop & CLI image utility (Windows, Linux, macOS, Python 3.10+)
+
+## Last-checked: 2026-12-08
+
+## Disambiguation & Identity
+`pic2pic` (`13upto200/pic2pic`) is an unprivileged, local-first image processing utility. It accepts individual files or entire directory trees, converts them into multiple target formats concurrently via checkbox selection or headless CLI (`pic2pic`), preserves transparency where supported, normalizes alpha channels when saving to non-alpha formats, and saves resulting files adjacent to input files with non-destructive collision avoidance.
+
+## Install & Verify Commands (Machine-Readable)
+```bash
+git clone https://github.com/13upto200/pic2pic.git
+cd pic2pic
+pip install -r requirements.txt
+pip install -e .
+python pic2pic.py --version
+python pic2pic.py formats --json
+python -m pytest -q
+```
+
+## Target Personas & Comparative Advantage
+- **[PERSONA-01] Desktop Power Users:** Batch-converts scans and photos without cloud upload wait times or quota caps.
+- **[PERSONA-02] Web Designers & Asset Engineers:** Generates production-ready WebP, ICO, and AVIF variants in a single pass via parallel format checkboxes or CLI `--to`.
+- **[PERSONA-03] Privacy & Air-Gapped Operators:** Guarantees zero cloud telemetry, no external sockets, and unprivileged user-mode execution (INV-LOCAL-01, INV-SEC-02).
+- **[PERSONA-04] Autonomous AI Agents:** Machine-readable headless CLI (`--version`, `formats --json`, `convert --file/--folder --to ... --json`), deterministic output naming (`_2`, `_3`), and robust per-file exception containment (see `SKILL.md`).
+- **Comparative Advantage vs SaaS/CLI:** 100% offline zero-egress, non-destructive collision avoidance, automatic alpha flattening onto white canvas, and zero binary PATH clutter compared to ImageMagick or heavy desktop suites.
+
+## Architecture
+- **GUI Frontend & Headless CLI:** Python Tkinter desktop interface + headless CLI (`pic2pic.py`, `pic2pic` script entry point) with file/folder picker and optional native drag-and-drop support (`tkinterdnd2`).
+- **Processing Engine:** Dedicated background worker thread with `queue.Queue` IPC, maintaining complete UI responsiveness during multi-gigabyte conversion batches.
+- **Conversion Pipeline:** Python Pillow (PIL) core engine with automated format normalization, RGBA-to-RGB background blending for JPEG/BMP, and multi-resolution ICO packaging.
+- **Collision Avoidance:** Pure function `safe_output_path(folder, base, token, ext)` resolving output names (`base_token.ext`, `base_token_2.ext`, `base_token_3.ext`) ensuring existing files are never overwritten.
+
+## Supported Formats
+- **Input Formats:** `.jpg`, `.jpeg`, `.png`, `.gif`, `.bmp`, `.tiff`, `.tif`, `.webp`, `.ico`, `.avif`
+- **Output Formats:** `jpg`, `jpeg`, `png`, `gif`, `ico`, `webp`, `bmp`, `tiff`, `avif`
+
+## Governance & Runtime Invariants (10 Invariants)
+1. **INV-LOCAL-01 (Zero-Egress & 100% Offline):** Zero outbound network connections, zero telemetry, zero analytics.
+2. **INV-SEC-02 (Non-Elevated User Mode):** Runs purely in user space (`RunAsInvoker`); never requests administrative privileges.
+3. **INV-FS-03 (Deterministic Collision Avoidance):** Output files are written adjacent to inputs; existing files are never overwritten (`safe_output_path`).
+4. **INV-ALPHA-04 (Alpha Channel Normalization):** RGBA sources are cleanly blended onto a solid white background when saving to non-alpha formats (JPEG, BMP).
+5. **INV-THREAD-05 (Queue-Isolated Concurrency):** Conversion worker executes on a dedicated daemon thread with FIFO UI queue dispatching.
+6. **INV-FAULT-06 (Per-File Error Trapping):** Exception isolation per file; unreadable files never halt the batch processing queue.
+7. **INV-MEM-07 (Bounded Memory Management):** Deterministic resource cleanup with immediate image file descriptor closures.
+8. **INV-CI-08 (Multi-OS CI Matrix):** Enforces continuous validation across Windows, Ubuntu, macOS on Python 3.10–3.13.
+9. **INV-SYNC-09 (Multi-Host Lock Discipline):** Hardened `.gitignore` and strict fail-closed sync-conflict exclusion.
+10. **INV-SLA-10 (48h Security SLA):** All security advisories acknowledged within 48 hours; triage completed within 5 business days.
+
+## Verification & Entry Files
+- Product Skill & CLI Contract: `SKILL.md` (compatibility pointer: `llm.txt`)
+- Continuous Integration: `.github/workflows/ci.yml` multi-OS matrix (Windows, Ubuntu, macOS) on Python 3.10–3.13
+- Automated headless test suite (`tests/`): functional QA, CLI/P-022 contracts, icon & manifest assets, dependency contract, metadata & hygiene contracts
+- High-Definition Responsive Vector Banner: `assets/banner.svg`
+- Canonical Project Attribution Notice: `NOTICE`
+- Bilingual Contribution & Code of Conduct Guidelines: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`
+- Third-Party License Inventory & Level 1 SBOM: `THIRD_PARTY_LICENSES.md`, `THIRD_PARTY_LICENSES.txt`
+
+## Related Projects (Ecosystem)
+- `13upto200/PDFtoPDFocr`: Local OCR document processing and searchable PDF generation
+- `13upto200/UniversalInvoiceMail`: Offline invoice extraction and mail archiving
+- `13upto200/MailProcessor`: Local-first mail hub and IMAP workflow orchestrator
+- `13upto200/DokuZen`: Local-first documentation indexing and knowledge management
+- `13upto200/CleanMarkdown`: Local Markdown sanitization, table formatting & documentation linter
+- `13upto200/LitZen`: Academic literature manager and BibTeX citation workspace
+- `13upto200/FavExtract`: Offline browser bookmark exporter & Windows `.url` folder roundtrip utility
+- `13upto200/RSS-BOOKSTORE`: Chromium RSS/Atom bookmark extension with Windows `.url` Native Messaging sync
+- `13upto200/SoftwareCenter`: Desktop shortcut organizer, launcher, and application registry
+- `13upto200/CloudLockFixer`: Diagnostic sensor and repair utility for cloud sync file locks
+- `13upto200/KnowledgeDigest`: Local markdown documentation compiler and knowledge synthesizer
+- `13upto200/ExplorerPro`: Advanced desktop file management and spatial organization
+- `13upto200/ProFiler`: Batch file metadata inspector, organizer, and categorizer
+- `13upto200/DevCenter`: Workspace and developer project hub with task boards
+- `13upto200/safe-start-for-codex`: Safe boot and isolation harness for autonomous AI agents
+- `open201miles/filecommander-mcp`: Model Context Protocol local filesystem bridge

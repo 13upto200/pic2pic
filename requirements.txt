@@ -1,0 +1,11 @@
+# pic2pic -- Abhängigkeiten
+# Stand: 2026-12-08
+
+# Pflicht
+Pillow>=10.0.0
+
+# Optional (Drag & Drop)
+# tkinterdnd2
+
+# Test tooling is intentionally separate in requirements-test.txt:
+# pytest is not a runtime dependency.

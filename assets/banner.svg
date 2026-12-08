@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="100%">
+  <title>pic2pic</title>
+  <desc>pic2pic - High-Speed Batch Image Converter</desc>
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14" />
+      <stop offset="45%" stop-color="#0d1424" />
+      <stop offset="100%" stop-color="#141a30" />
+    </linearGradient>
+
+    <!-- Accent Gradients -->
+    <linearGradient id="brandCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <linearGradient id="brandViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <linearGradient id="brandEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <linearGradient id="brandAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="30%" stop-color="#818cf8" />
+      <stop offset="70%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+
+    <!-- Card Background -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.85" />
+    </linearGradient>
+
+    <linearGradient id="flowLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+
+    <!-- Dot Grid Pattern -->
+    <pattern id="gridDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.9" fill="#94a3b8" opacity="0.07" />
+    </pattern>
+
+    <style>
+      .title {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 900;
+        font-size: 52px;
+        fill: #ffffff;
+        letter-spacing: -1.5px;
+      }
+      .tagline {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        font-size: 16.5px;
+        fill: #94a3b8;
+        letter-spacing: 0.2px;
+      }
+      .badge-label {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+      }
+      .format-chip {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .card-title {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        fill: #f1f5f9;
+        letter-spacing: 0.3px;
+      }
+      .card-desc {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        font-size: 11.5px;
+        fill: #94a3b8;
+      }
+    </style>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="280" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="280" rx="16" fill="url(#gridDots)" />
+
+  <!-- Ambient Glow Spheres -->
+  <circle cx="180" cy="140" r="130" fill="#0284c7" opacity="0.14" filter="url(#glow)" />
+  <circle cx="620" cy="60" r="110" fill="#7c3aed" opacity="0.12" filter="url(#glow)" />
+  <circle cx="1020" cy="170" r="140" fill="#059669" opacity="0.13" filter="url(#glow)" />
+
+  <!-- Accent Top Border -->
+  <rect x="0" y="0" width="1200" height="3.5" fill="url(#accentLine)" rx="1.75" />
+
+  <!-- Left Side: Brand & Value Proposition -->
+  <g transform="translate(60, 48)">
+    <!-- Organization Pill -->
+    <g transform="translate(0, 0)">
+      <rect width="195" height="26" rx="13" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <circle cx="14" cy="13" r="5" fill="#38bdf8" />
+      <text x="26" y="17" class="badge-label" fill="#cbd5e1">13UPTO200 · DESKTOP</text>
+    </g>
+
+    <!-- Main Title -->
+    <g transform="translate(0, 58)">
+      <text class="title">
+        pic<tspan fill="url(#brandCyan)">2</tspan>pic
+      </text>
+      <!-- Subtitle & Category -->
+      <rect x="235" y="-38" width="76" height="24" rx="6" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1" />
+      <text x="273" y="-22" class="badge-label" fill="#38bdf8" text-anchor="middle">v0.2.4</text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="0" y="96" class="tagline">
+      High-Speed Batch Image Converter · 100% Local-First Transcoder
+    </text>
+
+    <!-- Key Feature Badges Row -->
+    <g transform="translate(0, 126)">
+      <!-- Badge 1: Zero-Egress -->
+      <g transform="translate(0, 0)">
+        <rect width="138" height="26" rx="6" fill="#0f172a" stroke="#059669" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#34d399" />
+        <text x="23" y="17" class="badge-label" fill="#6ee7b7">ZERO-EGRESS</text>
+      </g>
+
+      <!-- Badge 2: Collision Avoidance -->
+      <g transform="translate(148, 0)">
+        <rect width="170" height="26" rx="6" fill="#0f172a" stroke="#6366f1" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#818cf8" />
+        <text x="23" y="17" class="badge-label" fill="#c7d2fe">COLLISION-SAFE (_2)</text>
+      </g>
+
+      <!-- Badge 3: Multi-Format Export -->
+      <g transform="translate(328, 0)">
+        <rect width="158" height="26" rx="6" fill="#0f172a" stroke="#d97706" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#fbbf24" />
+        <text x="23" y="17" class="badge-label" fill="#fde68a">9 BATCH FORMATS</text>
+      </g>
+    </g>
+
+    <!-- Format Chips Bar -->
+    <g transform="translate(0, 166)">
+      <text x="0" y="14" class="badge-label" fill="#64748b">FORMATS:</text>
+      <g transform="translate(68, 0)">
+        <!-- PNG -->
+        <rect x="0" y="0" width="46" height="20" rx="4" fill="#1e293b" />
+        <text x="23" y="14" class="format-chip" fill="#38bdf8" text-anchor="middle">PNG</text>
+        <!-- JPG -->
+        <rect x="52" y="0" width="46" height="20" rx="4" fill="#1e293b" />
+        <text x="75" y="14" class="format-chip" fill="#fbbf24" text-anchor="middle">JPG</text>
+        <!-- WEBP -->
+        <rect x="104" y="0" width="52" height="20" rx="4" fill="#1e293b" />
+        <text x="130" y="14" class="format-chip" fill="#34d399" text-anchor="middle">WEBP</text>
+        <!-- ICO -->
+        <rect x="162" y="0" width="44" height="20" rx="4" fill="#1e293b" />
+        <text x="184" y="14" class="format-chip" fill="#a855f7" text-anchor="middle">ICO</text>
+        <!-- AVIF -->
+        <rect x="212" y="0" width="48" height="20" rx="4" fill="#1e293b" />
+        <text x="236" y="14" class="format-chip" fill="#f43f5e" text-anchor="middle">AVIF</text>
+        <!-- GIF -->
+        <rect x="266" y="0" width="44" height="20" rx="4" fill="#1e293b" />
+        <text x="288" y="14" class="format-chip" fill="#cbd5e1" text-anchor="middle">GIF</text>
+        <!-- TIFF -->
+        <rect x="316" y="0" width="48" height="20" rx="4" fill="#1e293b" />
+        <text x="340" y="14" class="format-chip" fill="#cbd5e1" text-anchor="middle">TIFF</text>
+        <!-- BMP -->
+        <rect x="370" y="0" width="46" height="20" rx="4" fill="#1e293b" />
+        <text x="393" y="14" class="format-chip" fill="#cbd5e1" text-anchor="middle">BMP</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Connecting Flow Lines -->
+  <path d="M 590 140 C 650 140, 680 90, 740 90" fill="none" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="4,4" />
+  <path d="M 590 140 C 650 140, 680 140, 740 140" fill="none" stroke="url(#flowLine)" stroke-width="2" />
+  <path d="M 590 140 C 650 140, 680 190, 740 190" fill="none" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="4,4" />
+
+  <!-- Right Side: Architecture & Pipeline Showcase Cards -->
+  <g transform="translate(690, 42)">
+    <!-- Master Showcase Container -->
+    <rect width="450" height="196" rx="14" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.2" />
+
+    <!-- Card Header -->
+    <rect width="450" height="34" rx="14" fill="#0f172a" />
+    <path d="M 0 34 L 450 34" stroke="#1e293b" stroke-width="1" />
+    <!-- Traffic lights -->
+    <circle cx="18" cy="17" r="4.5" fill="#ef4444" opacity="0.85" />
+    <circle cx="32" cy="17" r="4.5" fill="#f59e0b" opacity="0.85" />
+    <circle cx="46" cy="17" r="4.5" fill="#10b981" opacity="0.85" />
+    <text x="64" y="21" class="badge-label" fill="#94a3b8">BATCH WORKFLOW PIPELINE · QUEUE-ISOLATED</text>
+
+    <!-- Stage 1: Ingestion Card -->
+    <g transform="translate(18, 48)">
+      <rect width="118" height="132" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1" />
+      <rect x="12" y="12" width="94" height="22" rx="4" fill="#1e293b" />
+      <text x="59" y="27" class="badge-label" fill="#38bdf8" text-anchor="middle">1. INGESTION</text>
+
+      <text x="14" y="55" class="card-title">Drag &amp; Drop</text>
+      <text x="14" y="72" class="card-desc">TkDnD Files</text>
+      <text x="14" y="90" class="card-desc">Folder Picker</text>
+      <text x="14" y="108" class="card-desc">Single / Bulk</text>
+
+      <!-- Status tag -->
+      <rect x="12" y="114" width="94" height="12" rx="3" fill="#0284c7" fill-opacity="0.2" />
+      <text x="59" y="123" class="badge-label" font-size="8.5" fill="#38bdf8" text-anchor="middle">ACCEPTED: 10 EXT</text>
+    </g>
+
+    <!-- Flow Arrow 1 -->
+    <g transform="translate(142, 106)">
+      <path d="M 0 0 L 10 0 M 6 -4 L 10 0 L 6 4" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Stage 2: Processing Core -->
+    <g transform="translate(158, 48)">
+      <rect width="134" height="132" rx="8" fill="#0b1120" stroke="#6366f1" stroke-width="1" />
+      <rect x="12" y="12" width="110" height="22" rx="4" fill="#312e81" />
+      <text x="67" y="27" class="badge-label" fill="#c7d2fe" text-anchor="middle">2. TRANSCODER</text>
+
+      <text x="14" y="55" class="card-title">Pillow Worker</text>
+      <text x="14" y="72" class="card-desc">Queue Isolation</text>
+      <text x="14" y="90" class="card-desc">Alpha Flattening</text>
+      <text x="14" y="108" class="card-desc">Safe Output Path</text>
+
+      <!-- Status tag -->
+      <rect x="12" y="114" width="110" height="12" rx="3" fill="#6366f1" fill-opacity="0.25" />
+      <text x="67" y="123" class="badge-label" font-size="8.5" fill="#a5b4fc" text-anchor="middle">RESPONSIVE GUI</text>
+    </g>
+
+    <!-- Flow Arrow 2 -->
+    <g transform="translate(298, 106)">
+      <path d="M 0 0 L 10 0 M 6 -4 L 10 0 L 6 4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Stage 3: Multi-Export Target -->
+    <g transform="translate(314, 48)">
+      <rect width="118" height="132" rx="8" fill="#0b1120" stroke="#059669" stroke-width="1" />
+      <rect x="12" y="12" width="94" height="22" rx="4" fill="#064e3b" />
+      <text x="59" y="27" class="badge-label" fill="#6ee7b7" text-anchor="middle">3. DISPATCH</text>
+
+      <g transform="translate(14, 46)">
+        <text x="0" y="10" class="badge-label" fill="#34d399">✔</text>
+        <text x="16" y="10" class="card-desc">WEBP (Q90)</text>
+
+        <text x="0" y="26" class="badge-label" fill="#38bdf8">✔</text>
+        <text x="16" y="26" class="card-desc">PNG (Lossless)</text>
+
+        <text x="0" y="42" class="badge-label" fill="#fbbf24">✔</text>
+        <text x="16" y="42" class="card-desc">JPG (RGB Flatten)</text>
+
+        <text x="0" y="58" class="badge-label" fill="#a855f7">✔</text>
+        <text x="16" y="58" class="card-desc">ICO (Multi-Res)</text>
+      </g>
+
+      <!-- Status tag -->
+      <rect x="12" y="114" width="94" height="12" rx="3" fill="#059669" fill-opacity="0.25" />
+      <text x="59" y="123" class="badge-label" font-size="8.5" fill="#6ee7b7" text-anchor="middle">LIVE STATUS LEDGER</text>
+    </g>
+  </g>
+</svg>

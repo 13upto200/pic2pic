@@ -1,0 +1,138 @@
+THIRD-PARTY LICENSES & LEVEL 1 SBOM NOTICE
+Project: 13upto200/pic2pic
+Audited: 2026-12-08 (Earlier audit: 2026-10-02)
+Repository Version: 0.2.4 (Version Freeze per T-20260920-167562623)
+Repository License: MIT License (see LICENSE)
+Repository Attribution Notice: NOTICE (see NOTICE)
+Contributing Guidelines: CONTRIBUTING.md (see CONTRIBUTING.md)
+Architecture & Privacy: 100% Local-First, Zero-Egress by default, Unprivileged User-Mode (RunAsInvoker), Non-Destructive Collision Avoidance
+
+================================================================================
+1. EXECUTIVE SUMMARY & COMPLIANCE ASSURANCE
+================================================================================
+
+pic2pic (13upto200/pic2pic) is engineered under strict architectural and
+governance invariants: 100% Local-First, Zero-Egress by default, unprivileged
+user-mode execution (RunAsInvoker), deterministic collision avoidance, and pure
+offline operation. The image ingestion, format conversion (Pillow), transparency
+normalization, and background worker queue operate entirely within local process
+and filesystem boundaries without unsolicited network communication or telemetry.
+Development and contributing guidelines are formalized in CONTRIBUTING.md.
+Software is provided free of charge subject to statutory limitation of liability
+per § 521 BGB (Gefälligkeitsrecht).
+
+All direct, runtime, optional, and development dependencies utilized across
+pic2pic are distributed under strictly permissive and free open-source licenses
+(HPND, PSFL-2.0, BSD-3-Clause, MIT, Apache-2.0) or build tools with explicit
+distribution exceptions (PyInstaller GPL-2.0 with Exception). There are ZERO AGPL
+or viral copyleft constraints affecting runtime code, ensuring complete compliance
+for autonomous AI coding agents, enterprise deployments, and air-gapped workstations.
+
+================================================================================
+2. LEVEL 1 SBOM & INVARIANT CROSS-REFERENCE MATRIX
+================================================================================
+
+Invariant ID  | Operational Mandate                  | Technical Enforcement                  | License Scope
+--------------+--------------------------------------+----------------------------------------+-------------------
+INV-LOCAL-01  | 100% Local-First & Zero-Egress       | Python Standard Library (offline only) | PSFL-2.0
+INV-SEC-02    | Non-Elevation (RunAsInvoker)         | Unprivileged Windows user-mode execution| MIT / PSFL-2.0
+INV-FS-03     | Non-Destructive Collision Avoidance  | safe_output_path() deterministic suffix| MIT
+INV-ALPHA-04  | Transparency Normalization           | Pillow RGBA-to-RGB white canvas flatten| HPND
+INV-THREAD-05 | Queue-Isolated Concurrency           | threading.Thread & queue.Queue IPC     | PSFL-2.0
+INV-FAULT-06  | Bounded Error Trapping               | Per-file exception containment         | MIT
+INV-MEM-07    | Bounded Memory Management            | Deterministic context managers/cleanup | HPND / PSFL-2.0
+INV-CI-08     | Multi-OS CI Matrix Integrity         | GitHub Actions (Windows, Linux, macOS) | MIT
+INV-SYNC-09   | Cloud-Sync & Multi-Agent Defense     | .gitignore multi-host & lock defense   | MIT
+INV-SLA-10    | Dual Security Response & Triage SLA  | 48h response, 5-day triage commitment  | SECURITY.md
+
+================================================================================
+3. ZERO-COPYLEFT ISOLATION GUARANTEE & RUNASINVOKER CERTIFICATION
+================================================================================
+
+1. Zero-Copyleft Isolation Guarantee:
+   All core runtime dependencies operate strictly under permissive open-source
+   licenses (HPND, PSFL-2.0, BSD-3-Clause, MIT). Build tooling using GPL-2.0
+   (PyInstaller) explicitly carries the PyInstaller exception, guaranteeing no
+   copyleft contamination to packaged binary executables. No component of
+   pic2pic links against, vendors, or invokes any code under GPLv1, GPLv2,
+   GPLv3, AGPLv3, SSPL, or CC-BY-SA copyleft licenses.
+
+2. Unprivileged Execution (RunAsInvoker):
+   pic2pic requires no administrative privileges, no daemon services, no root
+   credentials, and no kernel-level device drivers. It operates entirely in
+   unprivileged user space under standard user profiles.
+
+3. Zero-Egress Perimeter:
+   No outbound network communication is initiated by pic2pic. All batch
+   conversions occur locally with strictly bounded memory buffers.
+
+4. Statutory Warranty & Liability Limitation:
+   Provided free of charge under § 521 BGB (Gefälligkeitsrecht / gratuitous
+   donation); liability for defects in title or material defects is strictly
+   limited to intent and gross negligence.
+
+================================================================================
+4. RUNTIME DEPENDENCY MATRIX
+================================================================================
+
+Package / Component     Role / Functional Scope                                License      Source / Upstream
+-----------------------+------------------------------------------------------+------------+---------------------
+Python Standard Library Core orchestrator, Tkinter GUI, queue IPC, threads    PSFL-2.0     python/cpython
+Pillow (PIL Fork)       Image decoding, transcode, alpha flattening, ICO/WebP  HPND         python-pillow/Pillow
+
+================================================================================
+5. OPTIONAL RUNTIME DEPENDENCIES
+================================================================================
+
+Package / Component     Usage & Purpose                                        License      Source / Upstream
+-----------------------+------------------------------------------------------+------------+---------------------
+tkinterdnd2             Optional native drag-and-drop file ingestion into GUI  BSD-3-Clause petasis/tkinterdnd2
+
+================================================================================
+6. DEVELOPMENT & QUALITY ASSURANCE TOOLING
+================================================================================
+
+Package / Component     Usage & Purpose                                        License      Source / Upstream
+-----------------------+------------------------------------------------------+------------+---------------------
+pytest (>=7.0.0)        Automated regression test runner & contract suites     MIT          pytest-dev/pytest
+ruff (>=0.5.0)          High-performance Python linter and code formatter      MIT/Apache   astral-sh/ruff
+PyInstaller (>=6.0.0)   Standalone executable packager (dist/pic2pic.exe)      GPL-2.0*     pyinstaller/pyinstaller
+*Carries the PyInstaller commercial distribution exception for bundled artifacts.
+
+================================================================================
+7. FULL LICENSE TEXTS (EXCERPTS)
+================================================================================
+
+--- HISTORICAL PERMISSION NOTICE AND DISCLAIMER (HPND) ---
+Used by Pillow (PIL).
+Permission to use, copy, modify, and distribute this software and its documentation
+for any purpose and without fee is hereby granted, provided that the above
+copyright notice appear in all copies and that both that copyright notice and
+this permission notice appear in supporting documentation, and that the name
+of Secret Labs AB or the author not be used in advertising or publicity pertaining
+to distribution of the software without specific, written prior permission.
+
+--- PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2 (PSFL-2.0) ---
+Used by Python standard library components.
+Python software and documentation are licensed under the PSF License Agreement.
+Copyright (c) 2001-2026 Python Software Foundation. All rights reserved.
+
+--- BSD 3-CLAUSE LICENSE ---
+Used by tkinterdnd2.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the copyright notice, this list of conditions and
+the following disclaimer are reproduced in source and documentation distributions.
+
+--- MIT LICENSE ---
+Used by pic2pic, pytest, and Ruff.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

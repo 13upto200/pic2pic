@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pic2pic"
+version = "0.2.4"
+description = "Local-first batch image converter desktop application and CLI with multi-format export and collision avoidance."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
+authors = [
+    { name = "Lukas Geiger" }
+]
+keywords = [
+    "image-converter",
+    "batch-converter",
+    "batch-processing",
+    "pillow",
+    "tkinter",
+    "local-first",
+    "zero-egress",
+    "offline-first",
+    "collision-avoidance",
+    "webp",
+    "avif",
+    "ico",
+    "png",
+    "jpeg",
+    "desktop-app",
+    "alpha-compositing",
+    "privacy-first",
+    "cross-platform",
+    "python",
+    "windows",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dnd = [
+    "tkinterdnd2",
+]
+test = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+pic2pic = "pic2pic:main"
+
+[project.urls]
+Homepage = "https://github.com/13upto200/pic2pic"
+Repository = "https://github.com/13upto200/pic2pic"
+Documentation = "https://github.com/13upto200/pic2pic#readme"
+Issues = "https://github.com/13upto200/pic2pic/issues"
+Contributing = "https://github.com/13upto200/pic2pic/blob/main/CONTRIBUTING.md"
+Changelog = "https://github.com/13upto200/pic2pic/blob/main/CHANGELOG.md"
+Security = "https://github.com/13upto200/pic2pic/blob/main/SECURITY.md"
+"Parent Organization" = "https://github.com/13upto200"
+"Product Skill" = "https://github.com/13upto200/pic2pic/blob/main/SKILL.md"
+"Third-Party Licenses" = "https://github.com/13upto200/pic2pic/blob/main/THIRD_PARTY_LICENSES.md"
+"Third-Party Licenses (Text)" = "https://github.com/13upto200/pic2pic/blob/main/THIRD_PARTY_LICENSES.txt"
+Notice = "https://github.com/13upto200/pic2pic/blob/main/NOTICE"
+"LLM Ready" = "https://github.com/13upto200/pic2pic/blob/main/llms.txt"
+
+[tool.setuptools]
+py-modules = ["pic2pic", "app_icon_loader"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+    ".git",
+    "__pycache__",
+    "dist",
+    "build",
+    "releases",
+    "_reports",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+pythonpath = "."
+testpaths = ["tests"]
+addopts = "-ra -v"
+norecursedirs = [
+    ".git",
+    ".pytest_cache",
+    ".pytest_temp",
+    ".pytest_tmp*",
+    ".hypothesis",
+    ".turbo",
+    ".nyc_output",
+    ".tox",
+    "__pycache__",
+    "build",
+    "dist",
+    ".venv",
+    "releases",
+    "_reports",
+]

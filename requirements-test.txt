@@ -1,0 +1,8 @@
+# Test/development-only dependencies. Runtime users need requirements.txt.
+-r requirements.txt
+
+pytest>=9.1.1
+tomli>=2.0.0; python_version < "3.11"
+
+# Optional Windows drag-and-drop support remains a user choice:
+# tkinterdnd2
