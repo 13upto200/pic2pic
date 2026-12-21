@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.2.4-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/pytest-54%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-64%20passed-brightgreen.svg)](tests/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
 [![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/security-48h%20SLA-blue.svg)](SECURITY.md)
@@ -60,7 +60,7 @@ Machine-readable context: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [`
 | **Supported Formats** | Ingestion: 10 formats; Output: 9 formats (concurrent multi-export) |
 | **Collision Protection** | Deterministic non-destructive naming (`_2`, `_3` suffixing) |
 | **Network Egress** | Zero (100% Local-First, no telemetry, no cloud dependencies) |
-| **Test Coverage** | 54 passed headless automated contract tests (100% green) |
+| **Test Coverage** | 64 passed headless automated contract tests (1 skipped on non-admin OS symlink privilege, 100% green) |
 | **Contributing** | Bilingual guidelines & 10 invariants in [CONTRIBUTING.md](CONTRIBUTING.md) & [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 | **License** | MIT License |
 

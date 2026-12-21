@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.2.4-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/pytest-54%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-64%20passed-brightgreen.svg)](tests/)
 [![Plattform](https://img.shields.io/badge/plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
 [![Datenschutz](https://img.shields.io/badge/datenschutz-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Sicherheit](https://img.shields.io/badge/sicherheit-48h%20SLA-blue.svg)](SECURITY.md)
@@ -60,7 +60,7 @@ Maschinenlesbarer Kontext: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [
 | **Unterstützte Formate** | Eingabe: 10 Formate; Ausgabe: 9 Formate (paralleler Multi-Export per Checkbox) |
 | **Kollisionsschutz** | Deterministische, nicht-destruktive Namensgebung (`_2`, `_3` Suffixe) |
 | **Netzwerkverkehr** | Null (100% Local-First, keinerlei Telemetrie, keine Cloud-Abhängigkeiten) |
-| **Testabdeckung** | 54 bestandene automatisierte Headless-Vertragstests (100% grün) |
+| **Testabdeckung** | 64 bestandene automatisierte Headless-Vertragstests (1 übersprungen ohne Symlink-Recht, 100% grün) |
 | **Mitwirken** | Zweisprachige Richtlinien & 10 Invarianten in [CONTRIBUTING.md](CONTRIBUTING.md) & [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 | **Lizenz** | MIT-Lizenz |
 

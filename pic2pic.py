@@ -78,8 +78,10 @@ def split_dnd_files(dnd_data: str):
     in_brace = False
     for ch in dnd_data:
         if ch == "{":
+            if token:
+                out.append(token)
+                token = ""
             in_brace = True
-            token = ""
         elif ch == "}":
             in_brace = False
             if token:
@@ -123,11 +125,32 @@ def safe_output_path(folder: Path, base: str, token: str, ext: str) -> Path:
             return candidate_i
         i += 1
 
+def has_alpha(img: Image.Image) -> bool:
+    """Prüft, ob ein Pillow-Bild einen Transparenz-/Alphakanal besitzt."""
+    if img.mode in ("RGBA", "LA", "PA", "RGBa", "La"):
+        return True
+    bands = img.getbands()
+    if "A" in bands or "a" in bands:
+        return True
+    return img.mode == "P" and "transparency" in img.info
+
+
+def _flatten_alpha_to_white(img: Image.Image) -> Image.Image:
+    """Glättet ein Bild mit Transparenz auf einem reinweißen RGB-Hintergrund."""
+    img_rgba = img.convert("RGBA")
+    rgb_bg = Image.new("RGB", img_rgba.size, (255, 255, 255))
+    rgb_bg.paste(img_rgba, mask=img_rgba.split()[3])
+    return rgb_bg
+
+
 def convert_image_to_formats(src_path: Path, targets: list[str]) -> tuple[int, int, list[str]]:
     """
     Konvertiert ein Bild in mehrere Zielformate.
     Gibt zurück: (anzahl_ok, anzahl_fail, fehlerliste)
     """
+    if not targets:
+        return 0, 0, []
+
     ok = 0
     fail = 0
     errors = []
@@ -139,86 +162,66 @@ def convert_image_to_formats(src_path: Path, targets: list[str]) -> tuple[int, i
     except OSError as e:
         return 0, len(targets), [f"Öffnen fehlgeschlagen: {e}"]
 
-    # Transparenz-Erkennung
-    def has_alpha(img: Image.Image) -> bool:
-        if img.mode in ("RGBA", "LA"):
-            return True
-        if img.mode == "P" and "transparency" in img.info:
-            return True
-        return False
-
-    for token in targets:
-        spec = FORMATS.get(token)
-        if not spec:
-            fail += 1
-            errors.append(f"Unbekanntes Zielformat: {token}")
-            continue
-
-        pil_format = spec["pil_format"]
-        ext = spec["ext"]
-
-        # Pillow kann manche Formate nur speichern, wenn das Bild passend konvertiert wurde
-        img_for_save = im
-        try:
-            # Für GIF: Palette ist meist sinnvoll
-            if pil_format == "GIF":
-                if img_for_save.mode not in ("P", "L"):
-                    img_for_save = img_for_save.convert("P", palette=Image.ADAPTIVE)
-
-            # Für JPEG: keine Transparenz erlaubt
-            elif pil_format == "JPEG":
-                if has_alpha(img_for_save):
-                    # Auf weißen Hintergrund kompositen
-                    rgb_bg = Image.new("RGB", img_for_save.size, (255, 255, 255))
-                    img_rgba = img_for_save.convert("RGBA")
-                    rgb_bg.paste(img_rgba, mask=img_rgba.split()[3])
-                    img_for_save = rgb_bg
-                elif img_for_save.mode != "RGB":
-                    img_for_save = img_for_save.convert("RGB")
-
-            # Für ICO: bevorzugt "RGBA" oder "RGB"
-            elif pil_format == "ICO":
-                if img_for_save.mode not in ("RGBA", "RGB"):
-                    img_for_save = img_for_save.convert("RGBA" if has_alpha(img_for_save) else "RGB")
-
-            else:
-                # Generisch: PNG/WEBP/TIFF/BMP/AVIF etc.
-                # Wenn Modus ungeeignet, in einen kompatiblen Modus konvertieren
-                if pil_format in ("PNG", "WEBP", "TIFF"):
-                    # Diese unterstützen RGBA; unverändert ok
-                    pass
-                elif pil_format == "BMP":
-                    # BMP häufig ohne Alpha
-                    if has_alpha(img_for_save):
-                        img_for_save = img_for_save.convert("RGB")
-                elif pil_format == "AVIF":
-                    # Pillow-Build kann AVIF evtl. nicht – dann Exception beim Speichern
-                    pass
-
-            out_path = safe_output_path(src_path.parent, src_path.stem, token.lower(), ext)
-
-            save_kwargs = {}
-            if pil_format == "JPEG":
-                # Qualität moderat hoch, progressive
-                save_kwargs.update({"quality": 90, "progressive": True, "optimize": True})
-            if pil_format == "WEBP":
-                save_kwargs.update({"quality": 90, "method": 6})
-            if pil_format == "ICO":
-                # Standardgrößen; kann weggelassen werden – hier beispielhaft
-                # save_kwargs.update({"sizes": [(16, 16), (32, 32), (48, 48), (64, 64)]})
-                pass
-
-            img_for_save.save(out_path, format=pil_format, **save_kwargs)
-            ok += 1
-
-        except Exception as e:
-            fail += 1
-            errors.append(f"{token}: {e}")
-
     try:
-        im.close()
-    except Exception:
-        pass
+        for token in targets:
+            token_norm = token.lower()
+            spec = FORMATS.get(token_norm)
+            if not spec:
+                fail += 1
+                errors.append(f"Unbekanntes Zielformat: {token}")
+                continue
+
+            pil_format = spec["pil_format"]
+            ext = spec["ext"]
+
+            # Pillow kann manche Formate nur speichern, wenn das Bild passend konvertiert wurde
+            img_for_save = im
+            try:
+                # Für GIF: Palette ist meist sinnvoll
+                if pil_format == "GIF":
+                    if img_for_save.mode not in ("P", "L"):
+                        img_for_save = img_for_save.convert("P", palette=Image.ADAPTIVE)
+
+                # Für JPEG und BMP: keine Transparenz erlaubt -> auf Weiß glätten
+                elif pil_format in ("JPEG", "BMP"):
+                    if has_alpha(img_for_save):
+                        img_for_save = _flatten_alpha_to_white(img_for_save)
+                    elif img_for_save.mode != "RGB":
+                        img_for_save = img_for_save.convert("RGB")
+
+                # Für ICO: bevorzugt "RGBA" oder "RGB"
+                elif pil_format == "ICO":
+                    if img_for_save.mode not in ("RGBA", "RGB"):
+                        img_for_save = img_for_save.convert("RGBA" if has_alpha(img_for_save) else "RGB")
+
+                else:
+                    # Generisch: PNG/WEBP/TIFF/AVIF etc. unterstützen RGBA direkt
+                    pass
+
+                out_path = safe_output_path(src_path.parent, src_path.stem, token_norm, ext)
+
+                save_kwargs = {}
+                if pil_format == "JPEG":
+                    # Qualität moderat hoch, progressive
+                    save_kwargs.update({"quality": 90, "progressive": True, "optimize": True})
+                if pil_format == "WEBP":
+                    save_kwargs.update({"quality": 90, "method": 6})
+                if pil_format == "ICO":
+                    # Standardgrößen; kann weggelassen werden – hier beispielhaft
+                    # save_kwargs.update({"sizes": [(16, 16), (32, 32), (48, 48), (64, 64)]})
+                    pass
+
+                img_for_save.save(out_path, format=pil_format, **save_kwargs)
+                ok += 1
+
+            except Exception as e:
+                fail += 1
+                errors.append(f"{token}: {e}")
+    finally:
+        try:
+            im.close()
+        except Exception:
+            pass
 
     return ok, fail, errors
 
@@ -488,12 +491,14 @@ class ImageConverterApp(TkinterDnD.Tk if HAS_DND else tk.Tk):
                 "", tk.END,
                 values=(p.name, str(p.parent), STATUS_NONE, ""),
             )
-            self.items[iid] = {
+            item = {
                 "path": str(p),
                 "processed": False,
                 "status": STATUS_NONE,
                 "info": "",
             }
+            self.items[iid] = item
+            existing_by_path.setdefault(str(p), []).append(item)
             count_added += 1
 
         # Wenn count_added == 0 und paths nicht leer: alles bereits als anstehend vorhanden
@@ -618,6 +623,7 @@ def build_cli_parser() -> argparse.ArgumentParser:
         "--to",
         nargs="+",
         required=True,
+        type=str.lower,
         choices=tuple(FORMATS.keys()),
         help="Ein oder mehrere Zielformate (z. B. jpg png webp)",
     )
