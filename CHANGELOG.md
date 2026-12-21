@@ -2,7 +2,17 @@
 
 Alle wesentlichen Änderungen an **pic2pic** (`13upto200/pic2pic`, MIT License) werden in dieser Datei dokumentiert. Das Format orientiert sich an Keep a Changelog.
 
-## [Unreleased] - 2026-12-08
+## [Unreleased] - 2026-12-21
+
+### Fixed
+- **BMP- & erweiterte Alpha-Glättung (`pic2pic.py`)**: Modulweite `has_alpha()`-Prüfung um `PA`, `RGBa`, `La` und Alphabänder (`A`/`a`) erweitert sowie gemeinsames `_flatten_alpha_to_white()` für **JPEG und BMP** eingeführt (transparente Pixel in BMP werden nun konsistent auf Weiß statt Schwarz geglättet).
+- **Drag-&-Drop-Pfadparser (`split_dnd_files`)**: Ungeklammertes Präfix vor `{` wird nicht mehr verworfen.
+- **Konvertierungs- & Warteschlangen-Härtung (`pic2pic.py`)**: `Image`-Handle wird in `convert_image_to_formats()` per `try/finally` immer geschlossen; leere Ziellisten liefern `(0, 0, [])`; Zielformate werden in API und Headless-CLI (`--to`) case-insensitiv verarbeitet und dedupliziert; `_add_paths()` aktualisiert `existing_by_path` sofort, sodass Duplikate im selben Batch übersprungen werden.
+
+### Added
+- **Regressions-Testsuite (`tests/test_hardening_and_dnd.py`)**: 11 neue Headless-Tests für Alpha-Modi, BMP-/LA-/Palette-Glättung auf Weiß, `split_dnd_files`, Großbuchstaben-/Leerziele, Handle-Cleanup, CLI-Normalisierung/Deduplizierung, Symlink-Abweisung und `_add_paths`-Duplikatschutz (`64 passed, 1 skipped`).
+
+### Veröffentlichungsvorbereitung (2026-12-08)
 
 ### Added
 - **Headless-CLI & P-022 Einstiege (`pic2pic.py`, `SKILL.md`, `llm.txt`, `pyproject.toml`)**: Neue Headless-CLI (`--version`, `--help`, `formats --json`, `convert --file/--folder --to ... --json`) sowie Konsoleneinstieg `pic2pic` bei unverändertem Tkinter-GUI-Start ohne Argumente.
