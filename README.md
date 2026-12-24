@@ -8,10 +8,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.2.4-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/pytest-54%20passed-brightgreen.svg)](tests/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
-[![Security](https://img.shields.io/badge/security-48h%20SLA-blue.svg)](SECURITY.md)
 [![Contributing](https://img.shields.io/badge/contributing-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![GUI](https://img.shields.io/badge/GUI%20%26%20CLI-Tkinter%20%7C%20JSON-informational.svg)](pic2pic.py)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -28,7 +25,7 @@ Machine-readable context: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [`
 
 - [1. Quick Reference](#quick-reference)
 - [2. Target Personas & Discoverability](#target-personas--discoverability)
-- [3. 10-Dimension Comparative Matrix](#10-dimension-comparative-matrix)
+- [3. At a glance](#10-dimension-comparative-matrix)
 - [4. Features](#features)
 - [5. System Architecture](#system-architecture)
 - [6. Conversion Sequence Flow](#conversion-sequence-flow)
@@ -79,31 +76,25 @@ Machine-readable context: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [`
 | **[PERSONA-03]** | **Privacy-Conscious Organizations & Air-Gapped Operators** | Strict regulatory requirements (GDPR, HIPAA, SOC 2) prohibiting transmission of confidential medical, legal, or blueprint graphics to cloud APIs. | 100% air-gapped conversion with zero socket initialization, zero telemetry, and non-elevated user mode (`RunAsInvoker`). |
 | **[PERSONA-04]** | **Autonomous AI Agents & Scripting Workflows** | Reliable, predictable CLI / headless batch image processing with deterministic collision prevention and structured exit codes. | Scriptable Python API and standalone executable packaging; deterministic `_2`, `_3` suffixing eliminates race conditions. |
 
-### High-Intent Search Queries & Discovery Keywords
-- **English:** `offline batch image converter`, `local-first png to webp converter`, `zero egress image format transcoder`, `batch convert transparent png to jpg white background`, `python pillow bulk image converter desktop`, `collision safe batch image export`
-- **Deutsch:** `lokaler Bildkonverter offline`, `Bilder im Batch konvertieren ohne Cloud`, `Transparenz weißer Hintergrund JPG Konverter`, `Bilderstapelverarbeitung Python Desktop`, `Kollisionsschutz ohne Überschreiben Bildkonvertierung`
-
 ---
 
 <a id="10-dimension-comparative-matrix"></a>
 <a id="3-10-dimension-comparative-matrix"></a>
 <a id="comparative-matrix"></a>
-## 3. 10-Dimension Comparative Matrix
+## 3. At a glance
 
-The following matrix contrasts `pic2pic` against prevailing image conversion solutions across 10 architectural and operational dimensions:
-
-| Dimension / Invariant | `pic2pic` (`13upto200`) | Cloud SaaS Converters (CloudConvert, iLoveIMG) | Heavy Desktop Suites (Photoshop, GIMP) | CLI Command-Line (ImageMagick, ffmpeg) | Generic Ad-Hoc Python Scripts |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Zero-Egress Privacy (INV-LOCAL-01)** | :white_check_mark: **100% Local / 0 Sockets** | :x: Uploads to remote servers | :warning: Cloud sync / telemetry | :white_check_mark: Local execution | :warning: Unaudited network calls |
-| **2. Non-Elevated Execution (INV-SEC-02)** | :white_check_mark: **RunAsInvoker User-Mode** | :white_check_mark: Browser sandbox | :warning: Needs admin install/services | :warning: System binary PATH install | :white_check_mark: User script |
-| **3. Concurrent Multi-Format Export** | :white_check_mark: **Parallel Multi-Select** | :warning: Often single format per run | :x: Sequential manual export | :warning: Complex chained CLI args | :x: Requires manual scripting |
-| **4. Collision Avoidance (INV-FS-03)** | :white_check_mark: **Deterministic `_2`, `_3`** | :x: Overwrites or zip bundle | :warning: Prompt dialog / overwrite | :x: Default silent overwrite | :x: Unhandled overwrite risk |
-| **5. Alpha-to-White Blending (INV-ALPHA-04)** | :white_check_mark: **Automatic Canvas Normalization** | :warning: Inconsistent black blocks | :white_check_mark: Manual layer flattened | :warning: Requires custom `-flatten` flag | :x: Black box artifact default |
-| **6. Queue-Isolated UI (INV-THREAD-05)** | :white_check_mark: **Responsive FIFO Worker** | :white_check_mark: Remote async job | :warning: High RAM / sluggish batch | :x: Headless CLI only (no GUI) | :x: Blocks console / UI thread |
-| **7. Per-File Fault Isolation (INV-FAULT-06)** | :white_check_mark: **Bounded Recovery Ledger** | :warning: Batch halts on corruption | :warning: Manual error modal per file | :x: Non-zero exit code halts batch | :x: Unhandled tracebacks halt run |
-| **8. Zero-Install Footprint (INV-MEM-07)** | :white_check_mark: **Lightweight / Standalone EXE** | :white_check_mark: Browser-based | :x: Heavy multi-gigabyte footprint | :warning: Complex binary dependencies | :warning: Pip environment needed |
-| **9. Multi-Host Lock Defense (INV-SYNC-09)** | :white_check_mark: **Canonical Lock Disziplin** | :x: Central server lock-in | :x: Proprietary cloud lockers | :x: Unaware of cloud-sync locks | :x: Sync collision prone |
-| **10. Security SLA & Disclosure (INV-SLA-10)** | :white_check_mark: **48h SLA / § 521 BGB** | :x: Standard Terms of Service | :warning: Enterprise tier SLA only | :warning: Community best-effort | :x: No formal SLA / policy |
+| Dimension / Invariant | `pic2pic` (`13upto200`) |
+|---|:---:|
+| **1. Zero-Egress Privacy (INV-LOCAL-01)** | :white_check_mark: **100% Local / 0 Sockets** |
+| **2. Non-Elevated Execution (INV-SEC-02)** | :white_check_mark: **RunAsInvoker User-Mode** |
+| **3. Concurrent Multi-Format Export** | :white_check_mark: **Parallel Multi-Select** |
+| **4. Collision Avoidance (INV-FS-03)** | :white_check_mark: **Deterministic `_2`, `_3`** |
+| **5. Alpha-to-White Blending (INV-ALPHA-04)** | :white_check_mark: **Automatic Canvas Normalization** |
+| **6. Queue-Isolated UI (INV-THREAD-05)** | :white_check_mark: **Responsive FIFO Worker** |
+| **7. Per-File Fault Isolation (INV-FAULT-06)** | :white_check_mark: **Bounded Recovery Ledger** |
+| **8. Zero-Install Footprint (INV-MEM-07)** | :white_check_mark: **Lightweight / Standalone EXE** |
+| **9. Multi-Host Lock Defense (INV-SYNC-09)** | :white_check_mark: **Canonical Lock Disziplin** |
+| **10. Security SLA & Disclosure (INV-SLA-10)** | :white_check_mark: **48h SLA / § 521 BGB** |
 
 ---
 

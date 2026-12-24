@@ -43,7 +43,7 @@ INV-FAULT-06  | Bounded Error Trapping               | Per-file exception contai
 INV-MEM-07    | Bounded Memory Management            | Deterministic context managers/cleanup | HPND / PSFL-2.0
 INV-CI-08     | Multi-OS CI Matrix Integrity         | GitHub Actions (Windows, Linux, macOS) | MIT
 INV-SYNC-09   | Cloud-Sync & Multi-Agent Defense     | .gitignore multi-host & lock defense   | MIT
-INV-SLA-10    | Dual Security Response & Triage SLA  | 48h response, 5-day triage commitment  | SECURITY.md
+INV-SLA-10    | Dual Security Response & Triage SLA  | 48h response, 5-day triage goal  | SECURITY.md
 
 ================================================================================
 3. ZERO-COPYLEFT ISOLATION GUARANTEE & RUNASINVOKER CERTIFICATION

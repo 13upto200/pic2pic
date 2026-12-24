@@ -18,7 +18,7 @@ Welcome! We welcome contributions to `pic2pic` (`13upto200/pic2pic` — Local-fi
 7. **Bounded Memory Management (`INV-MEM-07`)**: Image file descriptors and in-memory buffers are deterministically closed using context managers immediately after format transcoding.
 8. **Multi-OS CI Matrix Integrity (`INV-CI-08`)**: All continuous integration checks pass across Windows, Ubuntu, and macOS on Python 3.10–3.13 (`.github/workflows/ci.yml`).
 9. **Cloud-Sync & Multi-Agent Defense (`INV-SYNC-09`)**: Hardened `.gitignore` rules preventing multi-host sync conflict artifacts and temporary lock leakage.
-10. **48h Security & Governance SLA (`INV-SLA-10`)**: Maintain 48h acknowledgement and 5-business-day triage commitments for security reports per `SECURITY.md` (`support@lukasgeiger.com`).
+10. **48h Security & Governance SLA (`INV-SLA-10`)**: Maintain 48h acknowledgement and 5-business-day triage goals for security reports per `SECURITY.md` (`kontakt@lukas-geiger-ai.de`).
 11. **Version Freeze Discipline (`T-20260920-167562623`)**: Version `0.2.4` is strictly frozen across all manifests and source code. Do not bump the version string. Document all advancements under `## [Unreleased]` in `CHANGELOG.md`.
 12. **Clean Code & Regression Testing**: Every feature, enhancement, or bugfix must include regression tests in `tests/`. Keep test coverage at 100% pass rate.
 
@@ -69,7 +69,7 @@ This software is provided free of charge without commercial compensation. In acc
 7. **Begrenztes Ressourcenmanagement (`INV-MEM-07`)**: Dateideskriptoren und Bildpuffer werden deterministisch über Kontextmanager unmittelbar nach der Konvertierung freigegeben.
 8. **Plattformübergreifende CI-Matrix (`INV-CI-08`)**: Alle automatisierten Tests bestehen verlässlich unter Windows, Ubuntu und macOS auf Python 3.10–3.13 (`.github/workflows/ci.yml`).
 9. **Cloud-Sync- & Multi-Host-Sicherheit (`INV-SYNC-09`)**: Gehärtete `.gitignore`-Regeln gegen Konfliktkopien und temporäre Sperrdateien zwischen verschiedenen Rechnern.
-10. **48h Sicherheits- & Governance-SLA (`INV-SLA-10`)**: Verbindliche Erstbestätigung binnen 48 Stunden und Triage binnen 5 Werktagen gemäß `SECURITY.md` (`support@lukasgeiger.com`).
+10. **48h Sicherheits- & Governance-SLA (`INV-SLA-10`)**: Angestrebte Erstbestätigung binnen 48 Stunden und Triage binnen 5 Werktagen gemäß `SECURITY.md` (`kontakt@lukas-geiger-ai.de`).
 11. **Strikte Versions-Freeze-Disziplin (`T-20260920-167562623`)**: Version `0.2.4` bleibt in allen Manifesten und Quelltexten eingefroren. Keine Versionserhöhung vornehmen; alle Änderungen unter `## [Unreleased]` in `CHANGELOG.md` festhalten.
 12. **Testabdeckung & Regressionstests**: Für jede Verhaltensänderung ist ein Vertragstest in `tests/` zu ergänzen. Die Testsuite muss zu 100% grün bleiben.
 

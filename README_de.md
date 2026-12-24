@@ -8,10 +8,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.2.4-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/pytest-54%20passed-brightgreen.svg)](tests/)
 [![Plattform](https://img.shields.io/badge/plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Datenschutz](https://img.shields.io/badge/datenschutz-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
-[![Sicherheit](https://img.shields.io/badge/sicherheit-48h%20SLA-blue.svg)](SECURITY.md)
 [![Mitwirken](https://img.shields.io/badge/mitwirken-willkommen-brightgreen.svg)](CONTRIBUTING.md)
 [![GUI & CLI](https://img.shields.io/badge/GUI%20%26%20CLI-Tkinter%20%7C%20JSON-informational.svg)](pic2pic.py)
 [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
@@ -28,7 +25,7 @@ Maschinenlesbarer Kontext: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [
 
 - [1. Schnellübersicht](#schnellübersicht)
 - [2. Zielgruppen & Auffindbarkeit](#zielgruppen--auffindbarkeit)
-- [3. 10-Dimensionen-Vergleichsmatrix](#10-dimensionen-vergleichsmatrix)
+- [3. Eigenschaften im Überblick](#10-dimensionen-vergleichsmatrix)
 - [4. Funktionen](#funktionen)
 - [5. Systemarchitektur](#systemarchitektur)
 - [6. Konvertierungs-Ablaufdiagramm](#konvertierungs-ablaufdiagramm)
@@ -79,30 +76,24 @@ Maschinenlesbarer Kontext: [`SKILL.md`](SKILL.md) · [`llms.txt`](llms.txt) · [
 | **[PERSONA-03]** | **Datenschutzbewusste Organisationen & Air-Gapped-Umgebungen** | Strikte Compliance-Auflagen (DSGVO, Berufsgeheimnis, HIPAA), die das Hochladen von Dokumenten oder Plänen zu Cloud-Diensten verbieten. | 100% isolierte Offline-Verarbeitung ohne Sockets, ohne Telemetrie und im unprivilegierten Standardbenutzer-Modus (`RunAsInvoker`). |
 | **[PERSONA-04]** | **Autonome KI-Agenten & Skript-Pipelines** | Verlässliche, deterministische Bildstapelverarbeitung per CLI / Headless-Aufruf mit strukturierten Rückgabewerten. | Skriptbare Python-API und Standalone-EXE; deterministische Suffixe (`_2`, `_3`) verhindern Race Conditions im Dateisystem. |
 
-### High-Intent Suchbegriffe & Auffindbarkeits-Schlagwörter
-- **Deutsch:** `lokaler Bildkonverter offline`, `Bilder im Batch konvertieren ohne Cloud`, `Transparenz weißer Hintergrund JPG Konverter`, `Bilderstapelverarbeitung Python Desktop`, `Kollisionsschutz ohne Überschreiben Bildkonvertierung`
-- **English:** `offline batch image converter`, `local-first png to webp converter`, `zero egress image format transcoder`, `batch convert transparent png to jpg white background`, `python pillow bulk image converter desktop`, `collision safe batch image export`
-
 ---
 
 <a id="10-dimensionen-vergleichsmatrix"></a>
 <a id="3-10-dimensionen-vergleichsmatrix"></a>
-## 3. 10-Dimensionen-Vergleichsmatrix
+## 3. Eigenschaften im Überblick
 
-Die folgende Matrix vergleicht `pic2pic` mit bestehenden Konvertierungslösungen entlang von 10 architektonischen und betrieblichen Dimensionen:
-
-| Dimension / Invariante | `pic2pic` (`13upto200`) | Cloud SaaS Konverter (CloudConvert, iLoveIMG) | Schwere Desktop-Suiten (Photoshop, GIMP) | CLI-Kommandozeilen (ImageMagick, ffmpeg) | Generische Ad-Hoc Python-Skripte |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Zero-Egress Datenschutz (INV-LOCAL-01)** | :white_check_mark: **100% Lokal / 0 Sockets** | :x: Upload auf fremde Server | :warning: Cloud-Sync / Telemetrie | :white_check_mark: Lokale Ausführung | :warning: Ungeprüfte Netzwerkaufrufe |
-| **2. Unprivilegierte Ausführung (INV-SEC-02)** | :white_check_mark: **RunAsInvoker Benutzermodus** | :white_check_mark: Browser-Sandbox | :warning: Admin-Installation/Dienste nötig | :warning: Systemweite PATH-Binaries | :white_check_mark: Benutzerskript |
-| **3. Paralleler Multi-Format-Export** | :white_check_mark: **Parallele Checkbox-Wahl** | :warning: Meist nur 1 Format pro Lauf | :x: Sequenzieller manueller Export | :warning: Komplexe CLI-Argumentketten | :x: Erfordert manuelle Schleifen |
-| **4. Kollisionsschutz (INV-FS-03)** | :white_check_mark: **Deterministisch `_2`, `_3`** | :x: Überschreiben oder ZIP-Archiv | :warning: Warndialog / Überschreiben | :x: Standardmäßig stilles Überschreiben | :x: Hohes Überschreibrisiko |
-| **5. Alpha-auf-Weiß Glättung (INV-ALPHA-04)** | :white_check_mark: **Automatische Normalisierung** | :warning: Oft schwarze Hintergrundblöcke | :white_check_mark: Manuelle Ebenenreduktion | :warning: Erfordert `-flatten` Flag | :x: Schwarze Artefakt-Kästen standardmäßig |
-| **6. Queue-isoliertes UI (INV-THREAD-05)** | :white_check_mark: **Reaktionsschneller FIFO-Worker** | :white_check_mark: Asynchroner Serverjob | :warning: Hoher RAM-Bedarf / UI-Ruckeln | :x: Nur CLI (keine grafische GUI) | :x: Blockiert Haupt-Thread |
-| **7. Datei-isolierte Fehlererholung (INV-FAULT-06)** | :white_check_mark: **Granulares Fehler-Ledger** | :warning: Abbruch bei fehlerhafter Datei | :warning: Manueller Dialog pro Datei | :x: Non-Zero Exit bricht Skript ab | :x: Unbehandelte Exceptions stoppen Lauf |
-| **8. Geringer Fußabdruck (INV-MEM-07)** | :white_check_mark: **Leichtgewichtig / Standalone EXE** | :white_check_mark: Reine Web-Nutzung | :x: Gigabyte-Schwergewichte | :warning: Komplexe Binärabhängigkeiten | :warning: Python-Umgebung erforderlich |
-| **9. Multi-Host-Lock-Disziplin (INV-SYNC-09)** | :white_check_mark: **Kanonische Lock-Disziplin** | :x: Zentraler Cloud-Lock-in | :x: Proprietäre Cloud-Locks | :x: Unkenntnis von Cloud-Locks | :x: Synchronisationskonflikte |
-| **10. Sicherheits-SLA & Haftung (INV-SLA-10)** | :white_check_mark: **48h SLA / § 521 BGB** | :x: Standard-AGBs | :warning: Nur bei Enterprise-Verträgen | :warning: Community Best-Effort | :x: Keine formale Richtlinie |
+| Dimension / Invariante | `pic2pic` (`13upto200`) |
+|---|:---:|
+| **1. Zero-Egress Datenschutz (INV-LOCAL-01)** | :white_check_mark: **100% Lokal / 0 Sockets** |
+| **2. Unprivilegierte Ausführung (INV-SEC-02)** | :white_check_mark: **RunAsInvoker Benutzermodus** |
+| **3. Paralleler Multi-Format-Export** | :white_check_mark: **Parallele Checkbox-Wahl** |
+| **4. Kollisionsschutz (INV-FS-03)** | :white_check_mark: **Deterministisch `_2`, `_3`** |
+| **5. Alpha-auf-Weiß Glättung (INV-ALPHA-04)** | :white_check_mark: **Automatische Normalisierung** |
+| **6. Queue-isoliertes UI (INV-THREAD-05)** | :white_check_mark: **Reaktionsschneller FIFO-Worker** |
+| **7. Datei-isolierte Fehlererholung (INV-FAULT-06)** | :white_check_mark: **Granulares Fehler-Ledger** |
+| **8. Geringer Fußabdruck (INV-MEM-07)** | :white_check_mark: **Leichtgewichtig / Standalone EXE** |
+| **9. Multi-Host-Lock-Disziplin (INV-SYNC-09)** | :white_check_mark: **Kanonische Lock-Disziplin** |
+| **10. Sicherheits-SLA & Haftung (INV-SLA-10)** | :white_check_mark: **48h SLA / § 521 BGB** |
 
 ---
 
@@ -429,7 +420,7 @@ python scripts/run_functional_qa.py
 <a id="16-sicherheitsrichtlinie"></a>
 ## 16. Sicherheitsrichtlinie
 
-Sicherheitsupdates, garantierte Reaktionszeiten (SLA) und Kontaktwege sind in der [SECURITY.md](SECURITY.md) hinterlegt. Alle sicherheitsrelevanten Anfragen werden innerhalb von **48 Stunden** beantwortet.
+Sicherheitsupdates, angestrebte Reaktionszeiten (SLA) und Kontaktwege sind in der [SECURITY.md](SECURITY.md) hinterlegt. Alle sicherheitsrelevanten Anfragen werden innerhalb von **48 Stunden** beantwortet.
 
 ---
 
