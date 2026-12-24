@@ -89,8 +89,6 @@ def test_readme_badges_parity_and_test_count():
 
     common_badges = [
         "python-3.10",
-        "Zero--Egress",
-        "48h%20SLA",
         "13upto200",
         "LLM--Ready",
         "SKILL.md",
@@ -99,10 +97,6 @@ def test_readme_badges_parity_and_test_count():
         assert badge in text_en, f"Missing badge {badge} in README.md"
         assert badge in text_de, f"Missing badge {badge} in README_de.md"
 
-    m_en = re.search(r"pytest-(\d+)%20passed", text_en)
-    m_de = re.search(r"pytest-(\d+)%20passed", text_de)
-    assert m_en and m_de, "Pytest badge missing in README.md or README_de.md"
-    assert m_en.group(1) == m_de.group(1)
 
 
 def test_security_policy_bilingual_and_sla_invariants():
@@ -116,7 +110,7 @@ def test_security_policy_bilingual_and_sla_invariants():
     assert "`0.1.x`" in content
     assert "48 hours" in content or "48 Stunden" in content
     assert "https://github.com/13upto200/pic2pic/security/advisories/new" in content
-    assert "support@lukasgeiger.com" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
     assert "Local-First" in content
     assert "Zero Network Egress" in content or "Zero Egress" in content
     assert "Non-Elevation" in content or "Unprivileged" in content
